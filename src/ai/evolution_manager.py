@@ -13,8 +13,18 @@ from ..config import (
 )
 
 class EvolutionManager:
-    def __init__(self, pop_size=100):
-        self.ga = GeneticAlgorithm(pop_size=pop_size)
+    def __init__(self, pop_size=100, track=None):
+        t_pos = track.config.get("start_pos_solo", (480.0, 87.0)) if track else (480.0, 87.0)
+        t_ang = track.config.get("start_angle", 90.0) if track else 90.0
+        t_scale = track.config.get("car_scale", 1.0) if track else 1.0
+        
+        self.track = track
+        self.ga = GeneticAlgorithm(
+            pop_size=pop_size,
+            start_pos=t_pos,
+            start_angle=t_ang,
+            scale=t_scale
+        )
         self.visualizer = NeuralNetVisualizer()
         self.logger = EvolutionLogger()
         

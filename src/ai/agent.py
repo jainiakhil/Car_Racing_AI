@@ -44,7 +44,10 @@ class CarAgent:
         
         self.reset()
 
-    def reset(self, start_pos=START_POS, start_angle=START_ANGLE):
+    def reset(self, start_pos=START_POS, start_angle=START_ANGLE, scale=None):
+        if scale is not None:
+            self.scale = scale
+            self.car.scale = scale
         self.car.reset(start_pos, start_angle)
         self.alive = True
         self.fitness = 0.0

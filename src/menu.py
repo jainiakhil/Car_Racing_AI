@@ -309,8 +309,7 @@ class StartMenu:
             elif event.key == pygame.K_o:
                 self.audio_modal.active = True
             elif event.key == pygame.K_e:
-                if can_train_ai:
-                    return "START_AI", 100, 1
+                return "START_AI", 100, current_map_key
             elif event.key == pygame.K_d:
                 laps = self.modes[self.selected_mode_idx]["laps"]
                 model = self.get_selected_model()
@@ -347,8 +346,7 @@ class StartMenu:
                 model = self.get_selected_model()
                 return "START_DUEL", self.selected_car_id, laps, model, current_map_key
             elif self.btn_ai_rect.collidepoint(mx, my):
-                if can_train_ai:
-                    return "START_AI", 100, 1
+                return "START_AI", 100, current_map_key
                 
             # Direct card clicks
             for slot in range(self.cards_per_view):
@@ -512,20 +510,13 @@ class StartMenu:
         txt_duel = self.font_button.render("VS BEST AI (D)", True, (20, 25, 35))
         surface.blit(txt_duel, txt_duel.get_rect(center=self.btn_duel_rect.center))
         
-        # 3. AI Evolution (100 Cars Neural Network) - Active on Emerald, Faded Out on other maps
-        if can_train_ai:
-            is_hover_ai = self.btn_ai_rect.collidepoint(mouse_pos)
-            bg_ai = (175, 80, 255) if is_hover_ai else (135, 50, 225)
-            pygame.draw.rect(surface, bg_ai, self.btn_ai_rect, border_radius=10)
-            pygame.draw.rect(surface, (215, 140, 255), self.btn_ai_rect, width=1, border_radius=10)
-            txt_ai = self.font_button.render("AI TRAIN (E)", True, (255, 255, 255))
-            surface.blit(txt_ai, txt_ai.get_rect(center=self.btn_ai_rect.center))
-        else:
-            # Faded out / disabled state
-            pygame.draw.rect(surface, (28, 34, 45), self.btn_ai_rect, border_radius=10)
-            pygame.draw.rect(surface, (45, 52, 68), self.btn_ai_rect, width=1, border_radius=10)
-            txt_ai = self.font_button.render("AI TRAIN (EMERALD ONLY)", True, (100, 110, 125))
-            surface.blit(txt_ai, txt_ai.get_rect(center=self.btn_ai_rect.center))
+        # 3. AI Evolution (100 Cars Neural Network)
+        is_hover_ai = self.btn_ai_rect.collidepoint(mouse_pos)
+        bg_ai = (175, 80, 255) if is_hover_ai else (135, 50, 225)
+        pygame.draw.rect(surface, bg_ai, self.btn_ai_rect, border_radius=10)
+        pygame.draw.rect(surface, (215, 140, 255), self.btn_ai_rect, width=1, border_radius=10)
+        txt_ai = self.font_button.render("AI TRAIN (E)", True, (255, 255, 255))
+        surface.blit(txt_ai, txt_ai.get_rect(center=self.btn_ai_rect.center))
 
     def _draw_audio_button(self, surface, audio):
         mouse_pos = pygame.mouse.get_pos()

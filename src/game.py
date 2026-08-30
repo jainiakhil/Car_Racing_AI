@@ -106,9 +106,9 @@ class GameManager:
         # Trigger real 3-2-1-GO recorded sound sequence
         self.audio.play_countdown_sequence()
 
-    def start_ai_evolution(self, pop_size=100):
-        self.track = Track("emerald")
-        self.evolution_manager = EvolutionManager(pop_size=pop_size)
+    def start_ai_evolution(self, pop_size=100, map_key="emerald"):
+        self.track = Track(map_key)
+        self.evolution_manager = EvolutionManager(pop_size=pop_size, track=self.track)
         self.audio.stop_all()
         self.state = STATE_AI_TRAINING
 
@@ -128,8 +128,8 @@ class GameManager:
                         _, car_id, laps, model_meta, map_key = res
                         self.start_race(car_id, laps, vs_ai=True, model_meta=model_meta, map_key=map_key)
                     elif res[0] == "START_AI":
-                        _, pop_size, _ = res
-                        self.start_ai_evolution(pop_size)
+                        _, pop_size, map_key = res
+                        self.start_ai_evolution(pop_size, map_key=map_key)
                         
             elif self.state == STATE_AI_TRAINING:
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:

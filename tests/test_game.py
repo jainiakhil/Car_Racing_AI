@@ -178,7 +178,7 @@ class TestMultiMap(unittest.TestCase):
         self.assertEqual(track.map_key, "dust_devil")
         self.assertEqual(track.name, "Dust Devil Speedway")
         self.assertEqual(len(track.checkpoints), 8)
-        self.assertFalse(track.config["ai_training_allowed"])
+        self.assertTrue(track.config["ai_training_allowed"])
 
     def test_game_manager_dust_devil_race(self):
         game = GameManager(headless=True)

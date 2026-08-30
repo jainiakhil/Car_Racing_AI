@@ -290,7 +290,7 @@ MAP_CONFIGS = {
         "start_pos_player_duel": (695.0, 87.0),
         "start_pos_ai_duel": (635.0, 87.0),
         "start_angle": 90.0,
-        "ai_training_allowed": False,
+        "ai_training_allowed": True,
         "checkpoints": [
             {"name": "Start/Finish", "line": ((736, 60), (736, 115)), "target_heading": (1, 0)},
             {"name": "Sector 1 (East Descent)", "line": ((1115, 300), (1185, 300)), "target_heading": (0, 1)},

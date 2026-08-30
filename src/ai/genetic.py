@@ -6,6 +6,7 @@ import random
 from .agent import CarAgent
 from .network import DrivingPolicyNN
 from .model_vault import ModelVault
+from ..config import START_POS, START_ANGLE
 
 POPULATION_SIZE = 100
 ELITISM_COUNT = 5
@@ -13,11 +14,15 @@ MUTATION_RATE = 0.12
 MUTATION_POWER = 0.18
 
 class GeneticAlgorithm:
-    def __init__(self, pop_size=POPULATION_SIZE, elitism=ELITISM_COUNT, mut_rate=MUTATION_RATE, mut_power=MUTATION_POWER):
+    def __init__(self, pop_size=POPULATION_SIZE, elitism=ELITISM_COUNT, mut_rate=MUTATION_RATE, mut_power=MUTATION_POWER,
+                 start_pos=START_POS, start_angle=START_ANGLE, scale=1.0):
         self.pop_size = pop_size
         self.elitism_count = elitism
         self.mutation_rate = mut_rate
         self.mutation_power = mut_power
+        self.start_pos = start_pos
+        self.start_angle = start_angle
+        self.scale = scale
         
         self.generation = 1
         self.agents = []
@@ -36,7 +41,8 @@ class GeneticAlgorithm:
         for i in range(self.pop_size):
             # Give cars diverse models (1 to 11) for vibrant visual variety
             car_model = (i % 11) + 1
-            agent = CarAgent(agent_id=i + 1, car_model_id=car_model)
+            agent = CarAgent(agent_id=i + 1, car_model_id=car_model, scale=self.scale)
+            agent.reset(self.start_pos, self.start_angle, scale=self.scale)
             self.agents.append(agent)
 
     def get_alive_count(self):
@@ -157,8 +163,8 @@ class GeneticAlgorithm:
         # Reconstruct population with evolved brains
         for i in range(self.pop_size):
             car_model = (i % 11) + 1
-            self.agents[i] = CarAgent(agent_id=i + 1, car_model_id=car_model, brain=new_brains[i])
-            self.agents[i].reset()
+            self.agents[i] = CarAgent(agent_id=i + 1, car_model_id=car_model, brain=new_brains[i], scale=self.scale)
+            self.agents[i].reset(self.start_pos, self.start_angle, scale=self.scale)
             
         self.generation += 1
         
