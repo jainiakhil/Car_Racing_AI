@@ -2,11 +2,11 @@
   "champion_gen_01.pth": {
     "filename": "champion_gen_01.pth",
     "generation": 1,
-    "car_model_id": 9,
-    "fitness": 1293.496455667633,
+    "car_model_id": 4,
+    "fitness": 80.93102958875018,
     "lap_time": null,
-    "timestamp": "2026-08-31 04:34:11",
-    "display_name": "Gen 1 (Fit: 1,293)",
+    "timestamp": "2026-08-31 04:37:45",
+    "display_name": "Gen 1 (Fit: 80)",
     "is_champion": true
   },
   "champion_gen_02.pth": {
