@@ -216,6 +216,11 @@ Distinct performance classes covering Balanced GT, Speed Demon, Downforce Grip, 
 
 ---
 
+## 📽️ Visual Demonstration of Training
+
+https://github.com/user-attachments/assets/66202db1-9337-43af-8e31-26a9cd5c0c3e
+
+
 ## 🧪 Automated Testing Suite
 
 The repository includes a comprehensive 26-test automated verification suite covering vehicle dynamics, surface collision masks, audio engine, GA evolution, and race state machines:
