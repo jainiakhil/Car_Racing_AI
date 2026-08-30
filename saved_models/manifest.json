@@ -1,0 +1,173 @@
+{
+  "champion_gen_01.pth": {
+    "filename": "champion_gen_01.pth",
+    "generation": 1,
+    "car_model_id": 8,
+    "fitness": 1297.0631651381593,
+    "lap_time": null,
+    "timestamp": "2026-08-31 03:27:45",
+    "display_name": "Gen 1 (Fit: 1,297)",
+    "is_champion": true
+  },
+  "test_gen_25_model.pth": {
+    "filename": "test_gen_25_model.pth",
+    "generation": 25,
+    "car_model_id": 3,
+    "fitness": 4500.0,
+    "lap_time": 27.85,
+    "timestamp": "2026-08-31 03:27:45",
+    "display_name": "Gen 25 (Fit: 4,500) - 27.85s",
+    "is_champion": false
+  },
+  "champion_gen_02.pth": {
+    "filename": "champion_gen_02.pth",
+    "generation": 2,
+    "car_model_id": 1,
+    "fitness": 1301.4564327225298,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:51:18",
+    "display_name": "Gen 2 (Fit: 1,301)",
+    "is_champion": false
+  },
+  "champion_gen_04.pth": {
+    "filename": "champion_gen_04.pth",
+    "generation": 4,
+    "car_model_id": 10,
+    "fitness": 1322.6163570384417,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:43:03",
+    "display_name": "Gen 4 (Fit: 1,322)",
+    "is_champion": false
+  },
+  "champion_gen_05.pth": {
+    "filename": "champion_gen_05.pth",
+    "generation": 5,
+    "car_model_id": 5,
+    "fitness": 1347.6286635310041,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:43:07",
+    "display_name": "Gen 5 (Fit: 1,347)",
+    "is_champion": false
+  },
+  "champion_gen_07.pth": {
+    "filename": "champion_gen_07.pth",
+    "generation": 7,
+    "car_model_id": 10,
+    "fitness": 1349.1035398524698,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:43:18",
+    "display_name": "Gen 7 (Fit: 1,349)",
+    "is_champion": false
+  },
+  "champion_gen_08.pth": {
+    "filename": "champion_gen_08.pth",
+    "generation": 8,
+    "car_model_id": 7,
+    "fitness": 1356.4623550384235,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:43:24",
+    "display_name": "Gen 8 (Fit: 1,356)",
+    "is_champion": false
+  },
+  "champion_gen_10.pth": {
+    "filename": "champion_gen_10.pth",
+    "generation": 10,
+    "car_model_id": 1,
+    "fitness": 1354.3802883082772,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:43:37",
+    "display_name": "Gen 10 (Fit: 1,354)",
+    "is_champion": false
+  },
+  "champion_gen_12.pth": {
+    "filename": "champion_gen_12.pth",
+    "generation": 12,
+    "car_model_id": 9,
+    "fitness": 2801.101003232641,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:43:49",
+    "display_name": "Gen 12 (Fit: 2,801)",
+    "is_champion": false
+  },
+  "champion_gen_14.pth": {
+    "filename": "champion_gen_14.pth",
+    "generation": 14,
+    "car_model_id": 9,
+    "fitness": 2813.3947005985215,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:44:02",
+    "display_name": "Gen 14 (Fit: 2,813)",
+    "is_champion": false
+  },
+  "champion_gen_15.pth": {
+    "filename": "champion_gen_15.pth",
+    "generation": 15,
+    "car_model_id": 4,
+    "fitness": 2873.1042362964668,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:44:09",
+    "display_name": "Gen 15 (Fit: 2,873)",
+    "is_champion": false
+  },
+  "champion_gen_17.pth": {
+    "filename": "champion_gen_17.pth",
+    "generation": 17,
+    "car_model_id": 5,
+    "fitness": 12902.745512153066,
+    "lap_time": 23.278999999999808,
+    "timestamp": "2026-08-31 01:44:28",
+    "display_name": "Gen 17 (Fit: 12,902) - 23.28s",
+    "is_champion": false
+  },
+  "champion_gen_18.pth": {
+    "filename": "champion_gen_18.pth",
+    "generation": 18,
+    "car_model_id": 4,
+    "fitness": 13262.439853636211,
+    "lap_time": 19.595000000000013,
+    "timestamp": "2026-08-31 01:44:38",
+    "display_name": "Gen 18 (Fit: 13,262) - 19.60s",
+    "is_champion": false
+  },
+  "champion_gen_19.pth": {
+    "filename": "champion_gen_19.pth",
+    "generation": 19,
+    "car_model_id": 4,
+    "fitness": 13308.765175400524,
+    "lap_time": 19.025000000000112,
+    "timestamp": "2026-08-31 01:44:48",
+    "display_name": "Gen 19 (Fit: 13,308) - 19.03s",
+    "is_champion": false
+  },
+  "champion_gen_20.pth": {
+    "filename": "champion_gen_20.pth",
+    "generation": 20,
+    "car_model_id": 10,
+    "fitness": 13441.198034217452,
+    "lap_time": 17.650000000000116,
+    "timestamp": "2026-08-31 01:44:59",
+    "display_name": "Gen 20 (Fit: 13,441) - 17.65s",
+    "is_champion": false
+  },
+  "champion_gen_22.pth": {
+    "filename": "champion_gen_22.pth",
+    "generation": 22,
+    "car_model_id": 10,
+    "fitness": 13451.539034364485,
+    "lap_time": 17.450000000000113,
+    "timestamp": "2026-08-31 01:45:23",
+    "display_name": "Gen 22 (Fit: 13,451) - 17.45s",
+    "is_champion": false
+  },
+  "champion_gen_23.pth": {
+    "filename": "champion_gen_23.pth",
+    "generation": 23,
+    "car_model_id": 11,
+    "fitness": 63.145859039265694,
+    "lap_time": null,
+    "timestamp": "2026-08-31 01:45:25",
+    "display_name": "Gen 23 (Fit: 63)",
+    "is_champion": false
+  },
+  "__active_champion__": "champion_gen_01.pth"
+}

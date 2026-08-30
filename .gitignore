@@ -1,0 +1,30 @@
+﻿# Python & Environment
+.venv/
+env/
+venv/
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Raw Design Assets & Source Exports
+files/
+*.psd
+*.ai
+*.svg
+
+# IDE & OS Files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# System Generated Logs
+.system_generated/
+.tempmediaStorage/
+.user_uploaded/
