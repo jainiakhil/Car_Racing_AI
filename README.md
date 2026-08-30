@@ -24,7 +24,7 @@
 
 ---
 
-## 📌 Executive Summary
+## 📌 Summary
 
 **Apex Drift** demonstrates an end-to-end autonomous driving system developed from first principles. Rather than relying on imitation learning or hand-crafted heuristics, this project applies **Deep Neuroevolution (Genetic Algorithms)** to evolve a driving policy directly from sensory interaction with simulated physical environments.
 
@@ -114,7 +114,9 @@ $$\mathcal{F}_{	ext{total}} = \mathcal{R}_{	ext{survival}} + \mathcal{R}_{	ext{v
 | **Forward Speed** | $+(v_{	ext{fwd}} 	imes 0.15) 	imes \Delta t$ | Encourages high-velocity traversal. |
 | **Sector Gate Pass** | $+1,200.0	ext{ pts}$ per gate | Enforces forward circuit progression. |
 | **Lap Completion** | $+5,000.0 + \max(0, (60.0 - t_{	ext{lap}}) 	imes 100.0)$ | Rewards fast lap split times. |
-| **Drifting Bonus** | $\left(rac{	heta_{	ext{slip}}}{20^\circ}ight) 	imes \left(rac{v}{100}ight) 	imes 12.0 	imes \Delta t$ | Rewards controlled high-speed power-sliding. |
+| **Drifting Bonus** | $\left(rac{	heta_{	ext{slip}}}{20^\circ}
+ight) 	imes \left(rac{v}{100}
+ight) 	imes 12.0 	imes \Delta t$ | Rewards controlled high-speed power-sliding. |
 | **Idle Timeout** | Elimination if $\|v\| < 15	ext{ km/h}$ for $\ge 2.0	ext{s}$ | Prunes stalled or circling agents. |
 | **Barrier Collision** | Immediate termination ($\mathcal{F} = 	ext{frozen}$) | Prevents wall-riding and corner cutting. |
 
@@ -123,7 +125,8 @@ $$\mathcal{F}_{	ext{total}} = \mathcal{R}_{	ext{survival}} + \mathcal{R}_{	ext{v
 - **Tournament Selection**: Parent pairs are drawn via $k=5$ tournament rounds with fitness proportional weighting.
 - **Parameter Crossover**: Uniform parameter-level gene mixing ($P_c = 0.85$) between parent neural tensors.
 - **Adaptive Gaussian Mutation**: Weights undergo additive Gaussian perturbation:
-  $$W_{ij}^{(t+1)} = W_{ij}^{(t)} + \mathcal{N}\left(0, \sigma_m^2ight), \quad \sigma_m = 0.15 	imes \gamma^{	ext{gen}}$$
+  $$W_{ij}^{(t+1)} = W_{ij}^{(t)} + \mathcal{N}\left(0, \sigma_m^2
+ight), \quad \sigma_m = 0.15 	imes \gamma^{	ext{gen}}$$
   where $\gamma = 0.995$ provides cooling exploration decay.
 
 ---

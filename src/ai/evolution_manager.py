@@ -37,38 +37,40 @@ class EvolutionManager:
         self.btn_snapshot_rect = pygame.Rect(192, SCREEN_HEIGHT - 46, 160, 36)
 
     def save_current_as_champion(self):
-        """Saves the current generation's best AI as the active champion model."""
-        leader = self.ga.get_current_leader()
-        if not leader:
+        """Saves the highest verified fitness AI as the active champion model."""
+        candidate = self.ga.get_best_champion_candidate()
+        if not candidate:
             return
+        brain, car_id, gen, fit, lap_time = candidate
             
         meta = ModelVault.save_model(
-            brain=leader.brain,
-            car_model_id=leader.car.car_id,
-            generation=self.ga.generation,
-            fitness=leader.fitness,
-            lap_time=leader.lap_time if leader.lap_completed else None,
+            brain=brain,
+            car_model_id=car_id,
+            generation=gen,
+            fitness=fit,
+            lap_time=lap_time,
             make_champion=True
         )
-        l_str = f" - Lap: {leader.lap_time:.2f}s" if leader.lap_completed else ""
-        self.banner_msg = f"★ SET GEN {self.ga.generation} AS ACTIVE CHAMPION (Fit: {int(leader.fitness):,}{l_str})! ★"
+        l_str = f" - Lap: {lap_time:.2f}s" if lap_time else ""
+        self.banner_msg = f"★ SET GEN {gen} AS ACTIVE CHAMPION (Fit: {int(fit):,}{l_str})! ★"
         self.banner_timer = 3.5
 
     def save_current_snapshot(self):
         """Saves a generational snapshot into the Model Vault without replacing champion."""
-        leader = self.ga.get_current_leader()
-        if not leader:
+        candidate = self.ga.get_best_champion_candidate()
+        if not candidate:
             return
+        brain, car_id, gen, fit, lap_time = candidate
             
         meta = ModelVault.save_model(
-            brain=leader.brain,
-            car_model_id=leader.car.car_id,
-            generation=self.ga.generation,
-            fitness=leader.fitness,
-            lap_time=leader.lap_time if leader.lap_completed else None,
+            brain=brain,
+            car_model_id=car_id,
+            generation=gen,
+            fitness=fit,
+            lap_time=lap_time,
             make_champion=False
         )
-        self.banner_msg = f"✓ SAVED GEN {self.ga.generation} SNAPSHOT TO MODEL VAULT"
+        self.banner_msg = f"✓ SAVED GEN {gen} SNAPSHOT (Fit: {int(fit):,}) TO VAULT"
         self.banner_timer = 3.5
 
     def handle_event(self, event):

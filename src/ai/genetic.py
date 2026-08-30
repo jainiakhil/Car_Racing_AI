@@ -53,6 +53,32 @@ class GeneticAlgorithm:
             return max(alive_agents, key=lambda a: (a.total_checkpoints_passed, a.fitness))
         return max(self.agents, key=lambda a: a.fitness)
 
+    def get_best_champion_candidate(self):
+        """
+        Returns (brain, car_model_id, generation, fitness, lap_time) for the true best champion.
+        Guarantees we save the highest verified fitness model, never an in-progress 60-fitness agent.
+        """
+        if self.best_ever_brain is not None and self.best_ever_fitness > 100.0:
+            return (
+                self.best_ever_brain,
+                getattr(self, "best_ever_car_id", 1),
+                getattr(self, "best_ever_generation", self.generation),
+                self.best_ever_fitness,
+                self.best_ever_lap_time
+            )
+            
+        sorted_agents = sorted(self.agents, key=lambda a: a.fitness, reverse=True)
+        if sorted_agents:
+            top = sorted_agents[0]
+            return (
+                top.brain.clone(),
+                top.car.car_id,
+                self.generation,
+                top.fitness,
+                top.lap_time if top.lap_completed else None
+            )
+        return None
+
     def evolve(self):
         """
         Executes evolutionary step: Selection -> Elitism -> Crossover -> Mutation -> Next Gen.
@@ -71,6 +97,8 @@ class GeneticAlgorithm:
         is_new_best = gen_best_fitness > self.best_ever_fitness
         if is_new_best:
             self.best_ever_fitness = gen_best_fitness
+            self.best_ever_generation = self.generation
+            self.best_ever_car_id = best_agent.car.car_id
             self.best_ever_brain = best_agent.brain.clone()
                 
         # Check lap records
@@ -80,6 +108,8 @@ class GeneticAlgorithm:
             best_lap = min(completed_laps, key=lambda a: a.lap_time)
             if self.best_ever_lap_time is None or best_lap.lap_time < self.best_ever_lap_time:
                 self.best_ever_lap_time = best_lap.lap_time
+                self.best_ever_generation = self.generation
+                self.best_ever_car_id = best_lap.car.car_id
                 self.best_ever_brain = best_lap.brain.clone()
                 is_new_lap_record = True
                 

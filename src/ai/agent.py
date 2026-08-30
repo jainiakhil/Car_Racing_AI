@@ -78,7 +78,8 @@ class CarAgent:
             self.car.physics.pos,
             self.car.physics.angle,
             self.car.length,
-            track
+            track,
+            scale=self.scale
         )
         
         # 2. Prepare 8-feature Network Input Vector

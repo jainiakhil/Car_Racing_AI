@@ -23,7 +23,7 @@ class RaycastSensor:
         self.hit_points = [(0, 0)] * self.num_rays
         self.origin = pygame.math.Vector2(0, 0)
 
-    def update(self, car_pos, car_angle, car_length, track):
+    def update(self, car_pos, car_angle, car_length, track, scale=1.0):
         """
         Casts all 7 rays from the front nose of the car against track barrier bounds.
         Returns: list of 7 normalized distance floats in [0.0, 1.0].
@@ -38,6 +38,7 @@ class RaycastSensor:
         oy = self.origin.y
         w, h = track.width, track.height
         barrier_mask = track.barrier_mask
+        eff_max_dist = max(50.0, self.max_dist * scale)
         
         for i, angle_offset in enumerate(self.angles):
             ray_angle = car_angle + angle_offset
@@ -48,7 +49,7 @@ class RaycastSensor:
             dist = 0.0
             hit_x, hit_y = ox, oy
             
-            while dist < self.max_dist:
+            while dist < eff_max_dist:
                 dist += self.step
                 cx = int(ox + ray_dir.x * dist)
                 cy = int(oy + ray_dir.y * dist)
@@ -63,11 +64,11 @@ class RaycastSensor:
                     break
             else:
                 # Reached max sight distance without hitting a wall
-                hit_x = int(ox + ray_dir.x * self.max_dist)
-                hit_y = int(oy + ray_dir.y * self.max_dist)
-                dist = self.max_dist
+                hit_x = int(ox + ray_dir.x * eff_max_dist)
+                hit_y = int(oy + ray_dir.y * eff_max_dist)
+                dist = eff_max_dist
                 
-            self.distances[i] = dist / self.max_dist
+            self.distances[i] = dist / eff_max_dist
             self.hit_points[i] = (hit_x, hit_y)
             
         return self.distances

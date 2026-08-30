@@ -152,8 +152,8 @@ class ModelVault:
                 
         ModelVault.save_manifest(manifest)
         
-        # Sort: active champion first, then by generation descending
-        models.sort(key=lambda m: (1 if m.get("is_champion", False) else 0, m.get("generation", 0), m.get("fitness", 0)), reverse=True)
+        # Sort: active champion first, then by fitness descending
+        models.sort(key=lambda m: (1 if m.get("is_champion", False) else 0, m.get("fitness", 0), m.get("generation", 0)), reverse=True)
         return models
 
     @staticmethod
